@@ -14,12 +14,12 @@ PRESETS = {
     'golden_hour': dict(
         mix_white=0.0, mix_night=0.0,
         sun_energy=4.5, sun_color=(1.0, 0.62, 0.34), sun_elev=9.0, sun_az=160.0,
-        haze_density=0.010, haze_color=(1.0, 0.72, 0.5),
+        haze_density=0.006, haze_color=(1.0, 0.72, 0.5),
     ),
     'day_clear': dict(
         mix_white=0.0, mix_night=0.0,
         sun_energy=5.0, sun_color=(1.0, 0.93, 0.85), sun_elev=45.0, sun_az=200.0,
-        haze_density=0.004, haze_color=(0.8, 0.88, 1.0),
+        haze_density=0.003, haze_color=(0.8, 0.88, 1.0),
     ),
     'blueprint': dict(
         mix_white=1.0, mix_night=0.0,
@@ -29,7 +29,7 @@ PRESETS = {
     'blue_hour': dict(
         mix_white=0.0, mix_night=1.0,
         sun_energy=0.35, sun_color=(0.55, 0.65, 1.0), sun_elev=18.0, sun_az=120.0,
-        haze_density=0.008, haze_color=(0.45, 0.55, 0.9),
+        haze_density=0.005, haze_color=(0.45, 0.55, 0.9),
     ),
 }
 
@@ -78,15 +78,36 @@ class Rig:
         self.mix_night = n.new('ShaderNodeMixShader')
         links.new(self.mix_white.outputs[0], self.mix_night.inputs[1])
         links.new(night.outputs[0], self.mix_night.inputs[2])
-        self.haze = n.new('ShaderNodePrincipledVolume')
         out = n.new('ShaderNodeOutputWorld')
         links.new(self.mix_night.outputs[0], out.inputs['Surface'])
-        links.new(self.haze.outputs[0], out.inputs['Volume'])
+        self.haze = self._haze_volume(scene)
 
         sun_data = bpy.data.lights.new('sun', 'SUN')
         sun_data.angle = math.radians(2.5)
         self.sun = bpy.data.objects.new('sun', sun_data)
         scene.collection.objects.link(self.sun)
+
+    @staticmethod
+    def _haze_volume(scene, size=(260.0, 260.0, 70.0)):
+        """Haze lives in a big box around the set, never on the world: since 4.2 EEVEE
+        treats a world volume as infinitely deep, so any density blacks out sky and sun."""
+        mat = bpy.data.materials.new('haze')
+        mat.use_nodes = True
+        nt = mat.node_tree
+        nt.nodes.clear()
+        node_type = ('ShaderNodeVolumePrincipled'
+                     if hasattr(bpy.types, 'ShaderNodeVolumePrincipled')
+                     else 'ShaderNodePrincipledVolume')
+        vol = nt.nodes.new(node_type)
+        out = nt.nodes.new('ShaderNodeOutputMaterial')
+        nt.links.new(vol.outputs[0], out.inputs['Volume'])
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, size[2] / 2 - 1.0))
+        box = bpy.context.active_object
+        box.name = 'haze_volume'
+        box.scale = size
+        box.data.materials.append(mat)
+        box.visible_shadow = False
+        return vol
 
     def apply(self, preset, frame):
         p = PRESETS[preset]

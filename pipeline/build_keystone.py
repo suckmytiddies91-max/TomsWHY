@@ -21,7 +21,7 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 from tomswhy import geo  # noqa: E402
-from tomswhy.anim import key, keys, step, visible_between  # noqa: E402
+from tomswhy.anim import finalize, key, keys, step, visible_between  # noqa: E402
 from tomswhy.characters import Person  # noqa: E402
 from tomswhy.lighting import Rig, torch  # noqa: E402
 from tomswhy.materials import Palette  # noqa: E402
@@ -453,6 +453,7 @@ def build(spec, q):
         visible_between(o, 1, 90, end)
     for o in objects_of('centring') + scaffold + objects_of('apprentice'):
         visible_between(o, 1, 270, end)
+    finalize()
     scene.frame_set(1)
     return scene
 
