@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+secrets/
+
+# Renders and caches
+renders/
+cache/
+*.blend1
+*.blend2
+__pycache__/
+.venv/
+
+# Third-party reference media (kept in project files, not Git)
+reference/
