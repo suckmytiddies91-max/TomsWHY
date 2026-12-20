@@ -7,9 +7,9 @@ Nothing below is installed or subscribed yet. Update this file whenever a tool i
 
 | Tool | Role | Licence (commercial use) | Cost | Runs | Status | Source |
 |---|---|---|---|---|---|---|
-| Blender 5.2 LTS | Modelling, animation, Geometry Nodes, EEVEE/Cycles rendering, Python automation | GPL; rendered output is ours without restriction | Free | Local (Windows PC) | proposed | [Blender 5.2 LTS](https://www.phoronix.com/news/Blender-5.2-Released), [5.3 features](https://80.lv/articles/blender-5-3-has-finally-arrived) |
+| Blender 5.2.6 LTS | Modelling, animation, Geometry Nodes, EEVEE/Cycles rendering, Python automation | GPL; rendered output is ours without restriction | Free | Local: `Desktop\Tomswhy\tools\blender-5.2` (portable zip, SHA-256 verified) | **installed 2026-12-20** | [Blender 5.2 LTS](https://www.phoronix.com/news/Blender-5.2-Released), [5.3 features](https://80.lv/articles/blender-5-3-has-finally-arrived) |
 | Python 3.12 + uv | Pipeline scripts, episode builder | PSF / MIT-Apache | Free | Local + cloud | proposed | — |
-| ffmpeg (with libass) | Caption burn-in, audio mix, encode | LGPL/GPL build | Free | Local + cloud | proposed (already in cloud container) | — |
+| ffmpeg (with libass) | Caption burn-in, audio mix, encode | LGPL/GPL build | Free | Local (ffmpeg 9.1, already on PC) + cloud | installed | — |
 | Git + GitHub (private repo) | Versioning, review | — | Free tier | Cloud | in use | — |
 
 ## Characters and animation
@@ -51,3 +51,9 @@ Nothing below is installed or subscribed yet. Update this file whenever a tool i
 
 - All keys live in a `.env` file outside Git (see `.env.example`) or in the Windows Credential Manager. `.env` is in `.gitignore`.
 - No credential has been requested, stored or used yet.
+
+## Render hardware
+
+| Machine | GPU | CPU | RAM | Notes |
+|---|---|---|---|---|
+| HP EliteBook 840 G10 (owner's PC) | Intel Iris Xe integrated, ~2 GB shared | i7-1355U 10C/12T | 32 GB | EEVEE works headless; expected bottleneck for full shorts |
