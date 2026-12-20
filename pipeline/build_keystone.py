@@ -282,6 +282,11 @@ def build_aqueduct_extras(col, pal, n_side=6):
                         origin=(0, 0, DECK_Z + 0.225)))
     for k in range(-n_side, n_side + 1):
         objs += torch(f'aq_torch{k:+d}', (k * PITCH, -THICK / 2 - 0.05, DECK_Z + 0.45), col, pal)
+    # ground torches at alternate piers light the lower half of the reveal
+    for k in range(-n_side, n_side, 2):
+        xp = k * PITCH + PITCH / 2
+        objs += torch(f'aq_gtorch{k:+d}', (xp, -THICK / 2 - 0.9, 0.0), col, pal,
+                      light_power=150.0)
     return objs
 
 
@@ -339,7 +344,7 @@ def animate_construction(stones, blocks, keystone):
             key(s, 'location', tuple(home), f + 12)
     # keystone: held above its slot, lowered in shot 2
     home = keystone.location.copy()
-    held = home + Vector((0, 0.05, 0.6))
+    held = home + Vector((0, 0.08, 0.42))
     key(keystone, 'location', tuple(held), 1)
     key(keystone, 'location', tuple(held), 100)
     key(keystone, 'location', tuple(home - Vector((0, 0, 0.04))), 122)
@@ -358,6 +363,11 @@ def animate_apprentice(app, platform_z):
     # the centring drops at 150: flinch hard
     app.pose(148, arm_L=(-10, 0, -8), arm_R=(-10, 0, 8), torso=(0, 0, 0), head=(5, 0, 0))
     app.pose(154, arm_L=(-165, 0, -35), arm_R=(-165, 0, 35), torso=(-14, 0, 0), head=(20, 0, 0))
+    # mouth: closed, gasp on the drop, small relieved "o" at the peek
+    key(app.mouth, 'scale', (1.0, 0.5, 0.45), 148)
+    key(app.mouth, 'scale', (1.2, 0.6, 1.5), 154)
+    key(app.mouth, 'scale', (1.2, 0.6, 1.5), 168)
+    key(app.mouth, 'scale', (0.7, 0.5, 0.8), 176)
     app.pose(166, arm_L=(-165, 0, -35), arm_R=(-165, 0, 35), torso=(-14, 0, 0), head=(20, 0, 0))
     # peek: it holds
     app.pose(176, arm_L=(-60, 0, -20), arm_R=(-25, 0, 10), torso=(6, 0, 0), head=(-25, 0, 0))

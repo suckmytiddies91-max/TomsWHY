@@ -64,12 +64,15 @@ class Person:
         _attach(uv_sphere(f'{name}_nose', 0.042, c, skin, scale=(0.8, 1.2, 1.0), segments=12),
                 self.head, (0, -0.15, 0.15))
         for side, x in (('L', 0.055), ('R', -0.055)):
-            _attach(uv_sphere(f'{name}_eye_{side}', 0.028, c, palette.eye_white, segments=12),
-                    self.head, (x, -0.125, 0.21))
-            _attach(uv_sphere(f'{name}_pupil_{side}', 0.014, c, palette.pupil, segments=8),
-                    self.head, (x, -0.15, 0.21))
+            _attach(uv_sphere(f'{name}_eye_{side}', 0.04, c, palette.eye_white,
+                              scale=(1.0, 0.7, 1.15), segments=14), self.head, (x, -0.12, 0.21))
+            _attach(uv_sphere(f'{name}_pupil_{side}', 0.019, c, palette.pupil, segments=10),
+                    self.head, (x, -0.148, 0.205))
             _attach(uv_sphere(f'{name}_brow_{side}', 0.03, c, hair or palette.hair,
                               scale=(1.6, 0.6, 0.5), segments=8), self.head, (x, -0.13, 0.26))
+        self.mouth = _attach(uv_sphere(f'{name}_mouth', 0.045, c, palette.mouth,
+                                       scale=(1.0, 0.5, 0.45), segments=12),
+                             self.head, (0, -0.128, 0.075))
         _attach(uv_sphere(f'{name}_hair', HEAD_R * 1.04, c, hair or palette.hair,
                           scale=(1.02, 1.0, 0.75)), self.head, (0, 0.02, 0.24))
         # limbs hang from their joints along -Z

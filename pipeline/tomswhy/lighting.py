@@ -13,8 +13,8 @@ from .anim import step
 PRESETS = {
     'golden_hour': dict(
         mix_white=0.0, mix_night=0.0,
-        sun_energy=4.5, sun_color=(1.0, 0.62, 0.34), sun_elev=9.0, sun_az=160.0,
-        haze_density=0.006, haze_color=(1.0, 0.72, 0.5),
+        sun_energy=6.5, sun_color=(1.0, 0.62, 0.34), sun_elev=12.0, sun_az=150.0,
+        haze_density=0.0025, haze_color=(1.0, 0.72, 0.5),
     ),
     'day_clear': dict(
         mix_white=0.0, mix_night=0.0,
@@ -28,8 +28,8 @@ PRESETS = {
     ),
     'blue_hour': dict(
         mix_white=0.0, mix_night=1.0,
-        sun_energy=0.35, sun_color=(0.55, 0.65, 1.0), sun_elev=18.0, sun_az=120.0,
-        haze_density=0.005, haze_color=(0.45, 0.55, 0.9),
+        sun_energy=0.9, sun_color=(0.55, 0.65, 1.0), sun_elev=22.0, sun_az=120.0,
+        haze_density=0.003, haze_color=(0.45, 0.55, 0.9),
     ),
 }
 
@@ -71,7 +71,7 @@ class Rig:
         white = n.new('ShaderNodeBackground')
         white.inputs['Color'].default_value = (0.92, 0.92, 0.9, 1.0)
         white.inputs['Strength'].default_value = 1.0
-        night = _sky(nt, (0.09, 0.11, 0.22), (0.008, 0.012, 0.04), 1.0, 0)
+        night = _sky(nt, (0.16, 0.19, 0.36), (0.015, 0.025, 0.08), 2.2, 0)
         self.mix_white = n.new('ShaderNodeMixShader')
         links.new(golden.outputs[0], self.mix_white.inputs[1])
         links.new(white.outputs[0], self.mix_white.inputs[2])
