@@ -10,7 +10,7 @@ Researched 20 December 2026. Prices: [pricing](https://www.elevenlabs.io/pricing
 - Fast but never rushed: 2.8–3.2 words/s, crisp consonants, clean pauses before punchlines.
 - Dry, understated humour; deadpan on the dark jokes; a lift of genuine delight on the payoff.
 - Conversational second person ("you"), not a trailer voice, not a lecturer.
-- Accent: **to be chosen by you.** Two directions:
+- Accent: **British English, mid-30s, warm and dry (approved 2026-12-20).** Directions considered:
   - A. British English, mid-30s, warm and dry (recommended: distinctive in a field of American explainers, and suits deadpan delivery).
   - B. American English, late 20s, bright and energetic (closer to the typical Shorts sound).
 
@@ -53,6 +53,6 @@ Upgrade to Creator only when output passes ~7 shorts a month.
 
 ## 5. Approval needed before any of this happens
 
-1. Accent direction (A or B).
+1. ~~Accent direction~~ approved: British, warm and dry.
 2. Plan: Starter subscription (you create it; I never handle payment).
 3. API key: you create it and store it in `.env` on your PC (never in Git), and approve each generation batch with its credit estimate.
