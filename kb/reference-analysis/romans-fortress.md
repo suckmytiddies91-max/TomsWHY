@@ -39,7 +39,7 @@ Takeaways:
 
 - About 35 distinct shots in 67 s, **one cut every ~1.9 s** on average. Hard cuts dominate; an occasional dip to black (at ~2 s) separates time jumps.
 - No shot stays static: every shot has a slow push, drift, orbit or tracking move.
-- Captions change on almost every 1 fps sample, so 1–3 words are on screen at a time. Estimated narration pace is 2.8–3.3 words/s (≈170–200 wpm), to be confirmed by ear.
+- Captions change on almost every 1 fps sample, so 1–3 words are on screen at a time. Measured narration pace from the supplied script: 249 words in 67 s ≈ **3.7 words/s (≈223 wpm)** (see `scripts.md`).
 
 ## 3. Characters
 
@@ -94,4 +94,4 @@ Leave: their characters, their topic, their exact caption styling. TOMSWHY uses 
 - Narrator voice character, pitch and energy:
 - Music style and where it drops out:
 - Sound effects density:
-- Measured words per second:
+- Measured words per second: 3.7 (from the script, not by ear)

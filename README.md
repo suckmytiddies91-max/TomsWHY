@@ -7,6 +7,7 @@ Status: project set-up. Reference analysis, style guide draft, tooling evaluatio
 | File | What it is |
 |---|---|
 | `kb/reference-analysis/romans-fortress.md` | Shot-by-shot analysis of the benchmark short |
+| `kb/reference-analysis/scripts.md` | Analysis of the five reference scripts |
 | `kb/style-guide.md` | Visual style guide v0.1 (draft) |
 | `kb/tech-evaluation.md` | Blender vs Unreal vs others, recommendation, risks |
 | `kb/tools-inventory.md` | Tools, licences, recurring costs |

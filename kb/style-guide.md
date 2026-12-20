@@ -93,7 +93,15 @@ Always: volumetric haze for depth separation, gentle vignette, bloom only on emi
 
 ## 10. Narration and sync
 
-- Target pace 2.8–3.2 words/s (≈170–190 wpm); short sentences, plain words.
+Script rules come from `kb/reference-analysis/scripts.md`.
+
+- Target pace 3.4–3.8 words/s (≈205–230 wpm, the reference measures 3.7). Scripts of 200–260 words for 55–70 s.
+- Sentences average 10–14 words; one verb per visual action, because each verb is a shot.
+- Structure: naive-action hook, then a So/But ladder (4–6 rungs), show then name, a late twist, the real-world name withheld until the end, then a dry present-day button.
+- Science topics may use the mystery variant: odd fact, why, how it was built, result, reframing line.
+- Two to six physical numbers per short, at least one with a scale analogy.
+- Humour: at most one affectionate British insult per short, aimed at the viewer-engineer, never at real groups; deadpan on dark outcomes.
+- Closing line is our own formula, not the reference's "Congratulations, you've built…".
 - The visual change happens **on the word** that names it (±3 frames).
 - Punchlines land on a cut; leave 6–10 frames of silence before the final reveal line.
 - Narrator persona: see `kb/narrator.md`.

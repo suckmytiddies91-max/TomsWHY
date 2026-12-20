@@ -43,7 +43,7 @@ Nothing below is installed or subscribed yet. Update this file whenever a tool i
 
 | Item | Monthly |
 |---|---|
-| ElevenLabs Starter (≈6–8 shorts/month) or Creator (≈25–30 shorts/month) | $6 or $22 |
+| ElevenLabs Starter (≈6 shorts/month) or Creator (≈24 shorts/month) | $6 or $22 |
 | Everything else | $0 |
 | Electricity for local GPU rendering | not tracked |
 
