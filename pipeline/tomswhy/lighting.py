@@ -13,7 +13,7 @@ from .anim import step
 PRESETS = {
     'golden_hour': dict(
         mix_white=0.0, mix_night=0.0,
-        sun_energy=6.5, sun_color=(1.0, 0.62, 0.34), sun_elev=12.0, sun_az=150.0,
+        sun_energy=8.0, sun_color=(1.0, 0.62, 0.34), sun_elev=12.0, sun_az=150.0,
         haze_density=0.0025, haze_color=(1.0, 0.72, 0.5),
     ),
     'day_clear': dict(
@@ -67,9 +67,9 @@ class Rig:
         nt = world.node_tree
         nt.nodes.clear()
         n, links = nt.nodes, nt.links
-        golden = _sky(nt, (1.0, 0.52, 0.28), (0.22, 0.32, 0.62), 1.0, 0)
+        golden = _sky(nt, (1.0, 0.52, 0.28), (0.22, 0.32, 0.62), 0.65, 0)
         white = n.new('ShaderNodeBackground')
-        white.inputs['Color'].default_value = (0.92, 0.92, 0.9, 1.0)
+        white.inputs['Color'].default_value = (0.16, 0.30, 0.55, 1.0)  # blueprint blue
         white.inputs['Strength'].default_value = 1.0
         night = _sky(nt, (0.16, 0.19, 0.36), (0.015, 0.025, 0.08), 2.2, 0)
         self.mix_white = n.new('ShaderNodeMixShader')

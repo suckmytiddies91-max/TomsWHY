@@ -117,6 +117,6 @@ class Palette:
                             scale=0.08, roughness=0.95, bump=0.1, detail=8.0)
         self.grass = grass_blade('grass_blade')
         self.clay = flat('blueprint_clay', (0.95, 0.95, 0.93), roughness=0.9)
-        self.blueprint_floor = flat('blueprint_floor', (0.42, 0.56, 0.74), roughness=0.95)
+        self.blueprint_floor = flat('blueprint_floor', (0.10, 0.22, 0.45), roughness=0.95)
         self.arrow = emissive('arrow_amber', (1.0, 0.62, 0.12), 2.2)
         self.flame = emissive('torch_flame', (1.0, 0.45, 0.12), 40.0)
