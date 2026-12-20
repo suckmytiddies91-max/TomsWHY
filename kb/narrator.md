@@ -1,5 +1,7 @@
 # TOMSWHY narrator: ElevenLabs proposal
 
+**Standing rule (owner, 2026-12-20): ElevenLabs is the only narration provider. No other text-to-speech tool is used, including for drafts.**
+
 Status: **proposal, awaiting approval.** No account action, API call or credit use has happened.
 Researched 20 December 2026. Prices: [pricing](https://www.elevenlabs.io/pricing), [API pricing](https://elevenlabs.io/pricing/api), [models](https://elevenlabs.io/docs/overview/models.md), [Eleven v4](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4), [Voice Design cost](https://elevenlabs.io/docs/help-center/product/voices/voice-design/how-much-does-voice-design-cost.md), [timestamps API](https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps/llms.txt).
 
@@ -29,7 +31,7 @@ Note: I cannot listen to audio. You will choose the voice by ear; I will prepare
 - v4 has **Stability** and **Similarity** sliders only; Style and Speed are not available and SSML is not supported. Pacing is controlled through script punctuation and sentence length. Risk: the reference pace is fast; if the designed voice reads slower than ~3.5 words/s, options are Eleven v3 (has a Speed setting) or a mild time-stretch (≤8%) in ffmpeg. Test this in the voice-design round.
 - Starting settings: Stability 0.40–0.50 (lower = more expressive), Similarity 0.75. Tune once, then freeze in `config/narrator.yaml`.
 - Output: MP3 44.1 kHz 128 kbps (available on Starter). WAV needs the Pro plan, which we don't need.
-- Timing: the `/with-timestamps` endpoint returns per-character start and end times, which drive caption pops and visual cues. Whether v4 supports it must be confirmed on the first call; if not, fall back to Eleven v3, or align locally with free WhisperX at no credit cost.
+- Timing: the `/with-timestamps` endpoint returns per-character start and end times, which drive caption pops and visual cues. Whether v4 supports it must be confirmed on the first call; if not, fall back to Eleven v3, or time the existing ElevenLabs audio locally with free WhisperX (word timing only, at no credit cost; it never generates speech).
 - Fallback model: Eleven v3 (`eleven_v3`, $0.08 per 1k characters, 5,000-character limit per request, enough for one short).
 
 ## 4. Credit estimate

@@ -18,6 +18,7 @@ TOMSWHY is a YouTube Shorts studio for stylised cinematic 3D explanations of his
 7. Thumbnail, metadata and publication-ready export
 
 ## Hard rules
+- Narration uses ElevenLabs only; never another text-to-speech tool.
 - No ElevenLabs generation, credit use, subscription or paid API call without explicit approval of that batch and its credit estimate.
 - Ask before installing major software, configuring external services, using credentials or adding any paid dependency.
 - Credentials live only in `.env` (git-ignored) or the OS credential store. Never commit them.
